@@ -3,12 +3,14 @@ package com.segcaldessof.uniondegamers.service;
 import static com.segcaldessof.uniondegamers.config.ErroresConstantes.NO_SE_HAN_ENCONTRADO_ASIGNACIONES;
 import static com.segcaldessof.uniondegamers.config.ErroresConstantes.ROL_NO_ENCONTRADO;
 import static com.segcaldessof.uniondegamers.config.ErroresConstantes.USUARIO_NO_ENCONTRADO;
+import static com.segcaldessof.uniondegamers.config.ErroresConstantes.ROL_YA_ASIGNADO;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.segcaldessof.uniondegamers.dto.AsignarRolRequestDto;
 import com.segcaldessof.uniondegamers.dto.UsuarioResponseDto;
+import com.segcaldessof.uniondegamers.exception.AsignacionYaExistenteException;
 import com.segcaldessof.uniondegamers.exception.AsignacionesNoEncontradasException;
 import com.segcaldessof.uniondegamers.exception.RolNoEncontradoException;
 import com.segcaldessof.uniondegamers.exception.UsuarioNoEncontradoException;
@@ -64,22 +66,38 @@ public class UsuarioRolServiceImpl implements UsuarioRolService {
         }
     }
 
-    @Transactional 
+    @Transactional
     @Override
     public UsuarioResponseDto asignarRol(AsignarRolRequestDto dto) {
+
         Usuario us = usuarioRepository.findByIdUsuario(dto.idUsuario())
             .orElseThrow(() -> new UsuarioNoEncontradoException(USUARIO_NO_ENCONTRADO));
-        
+
         Rol rol = rolRepository.findRolByNombre("ROLE_" + dto.nombreRol().trim().toUpperCase())
             .orElseThrow(() -> new RolNoEncontradoException(ROL_NO_ENCONTRADO));
+
+        /* 
+            Aunque la base de datos cuenta con una restricción UNIQUE
+            para evitar asignaciones duplicadas, validamos previamente
+            en el backend para evitar inserciones innecesarias y entregar
+            una excepción controlada al cliente.
+            boolean yaAsignado = us.getAsignacionesRoles().stream()
+        */
+        boolean yaAsignado = us.getAsignacionesRoles().stream()
+            .anyMatch(ur -> ur.getRol().getId().equals(rol.getId()));
+
+        if (yaAsignado) {
+            throw new AsignacionYaExistenteException(ROL_YA_ASIGNADO);
+        }
         
-        UsuarioRol usuarioRol = UsuarioRol.builder()
-            .usuario(us)
-            .rol(rol)
+            UsuarioRol usuarioRol = UsuarioRol
+            .builder()
+                .usuario(us)
+                .rol(rol)
             .build();
 
         us.getAsignacionesRoles().add(usuarioRol);
-        
+
         usuarioRolRepository.save(usuarioRol);
 
         return UsuarioMapper.toDto(us);

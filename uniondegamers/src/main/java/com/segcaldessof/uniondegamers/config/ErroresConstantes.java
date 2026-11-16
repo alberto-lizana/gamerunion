@@ -12,6 +12,7 @@ public class ErroresConstantes {
     public static final String COMENTARIO_NO_ENCONTRADO = "No se ha encontrado el comentario";
     public static final String ACCESO_NO_AUTORIZADO = "Se niega el acceso por falta de coherencia en la información";
     public static final String EVENTO_NO_COINCIDE = "El comentario no pertenece al evento en cuestion";
+    public static final String ROL_YA_ASIGNADO = "El usuario ya tiene asignado este rol";
 
     public static final String ADMINISTRADOR = RolEnum.ROLE_ADMINISTRADOR.nombreSinPrefijo();
     public static final String MODERADOR = RolEnum.ROLE_MODERADOR.nombreSinPrefijo();

@@ -52,6 +52,10 @@ public class SecurityConfig {
 
         http
             .securityMatcher("/api/**")
+
+            // CSRF deshabilitado únicamente para la API REST,
+            // que utiliza autenticación JWT mediante Authorization: Bearer
+            // y no depende de cookies ni sesiones HTTP.
             .csrf(csrf -> csrf.disable())
             .sessionManagement(sm ->
                 sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
@@ -94,7 +98,6 @@ public class SecurityConfig {
                 .defaultSuccessUrl("/", true)
                 .permitAll()
             )
-
             .headers(headers -> headers
                 .contentSecurityPolicy(csp -> csp
                     .policyDirectives(

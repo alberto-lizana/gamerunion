@@ -33,8 +33,8 @@ public class UsuarioRolController {
     }
 
     // Quita un rol específico a un usuario específico
-    @DeleteMapping("/roles/{usuarioId}")
-    public ResponseEntity<Void> quitarRol(@PathVariable Long usuarioId, @PathVariable Long rolId) {
+    @DeleteMapping("/roles/{usuarioId}/{rolId}")
+    public ResponseEntity<Void> quitarRol(@PathVariable("usuarioId") Long usuarioId, @PathVariable("rolId") Long rolId) {
         usuarioRolService.quitarRol(usuarioId, rolId);
         return ResponseEntity.noContent().build();
     }
