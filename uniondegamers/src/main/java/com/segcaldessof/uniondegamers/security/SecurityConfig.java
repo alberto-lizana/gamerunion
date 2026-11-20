@@ -91,7 +91,7 @@ public class SecurityConfig {
     @Bean
     @Order(2)
     public SecurityFilterChain webChain(HttpSecurity http) throws Exception {
-
+        
         http
             .formLogin(f -> f
                 .loginPage("/login")
@@ -145,7 +145,6 @@ public class SecurityConfig {
 
                 .anyRequest().authenticated()
             )
-
             .logout(l -> l
                 .logoutSuccessUrl("/")
             );
