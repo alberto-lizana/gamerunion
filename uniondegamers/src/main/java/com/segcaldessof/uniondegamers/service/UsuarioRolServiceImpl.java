@@ -1,6 +1,6 @@
 package com.segcaldessof.uniondegamers.service;
 
-import static com.segcaldessof.uniondegamers.config.ErroresConstantes.NO_SE_HAN_ENCONTRADO_ASIGNACIONES;
+import static com.segcaldessof.uniondegamers.config.ErroresConstantes.ASIGNACIONES_NO_ENCONTRADAS;
 import static com.segcaldessof.uniondegamers.config.ErroresConstantes.ROL_NO_ENCONTRADO;
 import static com.segcaldessof.uniondegamers.config.ErroresConstantes.USUARIO_NO_ENCONTRADO;
 import static com.segcaldessof.uniondegamers.config.ErroresConstantes.ROL_YA_ASIGNADO;
@@ -44,7 +44,7 @@ public class UsuarioRolServiceImpl implements UsuarioRolService {
     @Override
     public void quitarTodosLosRoles(Long usuarioId) {
         if(usuarioRolRepository.borrarAsignacionesPorUsuarioId(usuarioId) == 0){
-            throw new AsignacionesNoEncontradasException(NO_SE_HAN_ENCONTRADO_ASIGNACIONES);
+            throw new AsignacionesNoEncontradasException(ASIGNACIONES_NO_ENCONTRADAS);
         }
     }
 
@@ -53,7 +53,7 @@ public class UsuarioRolServiceImpl implements UsuarioRolService {
     @Override
     public void quitarRol(Long usuarioId, Long rolId) {
         if(usuarioRolRepository.borrarAsignacion(usuarioId, rolId) == 0){
-            throw new AsignacionesNoEncontradasException(NO_SE_HAN_ENCONTRADO_ASIGNACIONES);
+            throw new AsignacionesNoEncontradasException(ASIGNACIONES_NO_ENCONTRADAS);
         }
     }
 
@@ -62,7 +62,7 @@ public class UsuarioRolServiceImpl implements UsuarioRolService {
     @Override
     public void desasignarRolDeTodosLosUsuarios(Long rolId) {
         if(usuarioRolRepository.borrarAsignacionesPorRolId(rolId) == 0){
-            throw new AsignacionesNoEncontradasException(NO_SE_HAN_ENCONTRADO_ASIGNACIONES);
+            throw new AsignacionesNoEncontradasException(ASIGNACIONES_NO_ENCONTRADAS);
         }
     }
 

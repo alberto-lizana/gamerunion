@@ -62,9 +62,7 @@ public class UsuarioViewController {
     
     // PermitAll
     @PostMapping("/crear")
-    public String crear(@Valid @ModelAttribute UsuarioRequestDto dto, BindingResult result
-    ) {
-
+    public String crear(@Valid @ModelAttribute("usuario") UsuarioRequestDto dto,BindingResult result) {
         if (result.hasErrors()) {
             return "usuarios/crear";
         }

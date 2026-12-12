@@ -2,7 +2,6 @@ package com.segcaldessof.uniondegamers.security;
 
 import static com.segcaldessof.uniondegamers.config.ErroresConstantes.ADMINISTRADOR;
 import static com.segcaldessof.uniondegamers.config.ErroresConstantes.MODERADOR;
-import static com.segcaldessof.uniondegamers.config.ErroresConstantes.USUARIO;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -52,7 +51,7 @@ public class SecurityConfig {
 
         http
             .securityMatcher("/api/**")
-
+            
             // CSRF deshabilitado únicamente para la API REST,
             // que utiliza autenticación JWT mediante Authorization: Bearer
             // y no depende de cookies ni sesiones HTTP.
