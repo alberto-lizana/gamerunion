@@ -402,35 +402,4 @@ class RolControllerTest {
                 .andExpect(content().string(not(containsString("detalle interno"))));
         }
     }
-
-
-    @Nested
-    @Disabled("Pendiente de implementar en la aplicación (ver comentario de cada test)")
-    @DisplayName("Reglas pendientes de implementar")
-    class ReglasPendientes {
-
-
-        @Test
-        @DisplayName("modificar con Content-Type no soportado debe responder 415 (requiere handler en GlobalExceptionHandler)")
-        void contentTypeNoSoportado() throws Exception {
-            mockMvc.perform(patch(BASE + "/modificar-nombre")
-                    .contentType(MediaType.TEXT_PLAIN)
-                    .content("texto"))
-                .andExpect(status().isUnsupportedMediaType());
-
-            verifyNoInteractions(rolService);
-        }
-
-        
-        @Test
-        @DisplayName("usar PUT en /modificar-nombre debe responder 405 (requiere handler en GlobalExceptionHandler)")
-        void metodoNoPermitido() throws Exception {
-            mockMvc.perform(put(BASE + "/modificar-nombre")
-                    .contentType(MediaType.APPLICATION_JSON)
-                    .content("{}"))
-                .andExpect(status().isMethodNotAllowed());
-
-            verifyNoInteractions(rolService);
-        }
-    }
 }
