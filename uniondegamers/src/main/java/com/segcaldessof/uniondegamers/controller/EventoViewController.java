@@ -71,7 +71,7 @@ public class EventoViewController {
         model.addAttribute("eventos", paginaEventos.getContent());
         model.addAttribute("paginaEventos", paginaEventos);
 
-        return "/fragments/lista-eventos";
+        return "fragments/lista-eventos";
     }
 
     @GetMapping("/{id}")

@@ -20,7 +20,6 @@ import java.util.List;
 import java.util.stream.Stream;
 
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
@@ -150,7 +149,7 @@ class EventoViewControllerTest {
 
 
         @ParameterizedTest(name = "GET {0} como administrador o moderador muestra TODOS los eventos")
-        @CsvSource({"/eventos, eventos/lista", "/eventos/cargar, /fragments/lista-eventos"})
+        @CsvSource({"/eventos, eventos/lista", "/eventos/cargar, fragments/lista-eventos"})
         void rolPrivilegiadoVeTodos(String ruta, String vista) throws Exception {
             Page<EventoResponseDto> pagina = paginaDeEventos();
             when(esAdministradorOModerador.comprobar(authentication)).thenReturn(true);
@@ -168,7 +167,7 @@ class EventoViewControllerTest {
 
 
         @ParameterizedTest(name = "GET {0} como usuario sin privilegios muestra solo eventos ACTIVOS")
-        @CsvSource({"/eventos, eventos/lista", "/eventos/cargar, /fragments/lista-eventos"})
+        @CsvSource({"/eventos, eventos/lista", "/eventos/cargar, fragments/lista-eventos"})
         void usuarioNormalVeSoloActivos(String ruta, String vista) throws Exception {
             Page<EventoResponseDto> pagina = paginaDeEventos();
             when(eventoService.obtenerTodosActivos(any(Pageable.class))).thenReturn(pagina);
@@ -185,7 +184,7 @@ class EventoViewControllerTest {
 
 
         @ParameterizedTest(name = "GET {0} sin autenticar muestra solo eventos ACTIVOS")
-        @CsvSource({"/eventos, eventos/lista", "/eventos/cargar, /fragments/lista-eventos"})
+        @CsvSource({"/eventos, eventos/lista", "/eventos/cargar, fragments/lista-eventos"})
         void anonimoVeSoloActivos(String ruta, String vista) throws Exception {
             when(eventoService.obtenerTodosActivos(any(Pageable.class))).thenReturn(paginaDeEventos());
 
@@ -303,7 +302,7 @@ class EventoViewControllerTest {
 
 
         @ParameterizedTest(name = "la ruta literal {0} tiene prioridad sobre la ruta con id")
-        @CsvSource({"/eventos/crear, eventos/crear", "/eventos/cargar, /fragments/lista-eventos"})
+        @CsvSource({"/eventos/crear, eventos/crear", "/eventos/cargar, fragments/lista-eventos"})
         void rutasLiteralesTienenPrioridad(String ruta, String vista) throws Exception {
             lenient().when(eventoService.obtenerTodosActivos(any(Pageable.class)))
                 .thenReturn(paginaDeEventos());
@@ -543,49 +542,4 @@ class EventoViewControllerTest {
         }
     }
 
-
-    @Nested
-    @Disabled("Pendiente de implementar en la aplicación (ver comentario de cada test)")
-    @DisplayName("Reglas pendientes de implementar")
-    class ReglasPendientes {
-
-
-        @Test
-        @DisplayName("crear sin fechas debe rechazarse (requiere @NotNull en ambas fechas del DTO)")
-        void crearSinFechas() throws Exception {
-            when(eventoService.obtenerRegiones()).thenReturn(regiones());
-
-            mockMvc.perform(formularioCrear("Torneo de prueba", null, null, "Calle 123", REGION.name()))
-                .andExpect(view().name("eventos/crear"))
-                .andExpect(model().attributeHasFieldErrors("evento", "fechaInicioEvento", "fechaTerminoEvento"));
-
-            verify(eventoService, never()).crear(any(), any());
-        }
-
-
-        @Test
-        @DisplayName("crear con término anterior al inicio debe rechazarse (requiere validación de rango)")
-        void crearConTerminoAnteriorAlInicio() throws Exception {
-            when(eventoService.obtenerRegiones()).thenReturn(regiones());
-
-            mockMvc.perform(formularioCrear("Torneo de prueba", TERMINO_TEXTO, INICIO_TEXTO, "Calle 123", REGION.name()))
-                .andExpect(view().name("eventos/crear"))
-                .andExpect(model().attributeHasErrors("evento"));
-
-            verify(eventoService, never()).crear(any(), any());
-        }
-
-
-        @Test
-        @DisplayName("modificar sin eventoId debe rechazarse (requiere @NotNull en el DTO)")
-        void modificarSinEventoId() throws Exception {
-            when(eventoService.obtenerRegiones()).thenReturn(regiones());
-
-            mockMvc.perform(formularioModificar(null, "Titulo modificado", INICIO_TEXTO, TERMINO_TEXTO, "true", "Calle 123", REGION.name()))
-                .andExpect(view().name("eventos/modificar"))
-                .andExpect(model().attributeHasFieldErrors("evento", "eventoId"));
-
-            verify(eventoService, never()).modificar(any());
-        }
-    }
 }
